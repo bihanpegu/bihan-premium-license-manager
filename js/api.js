@@ -1,25 +1,9 @@
 
-/* =====================================
-   BIHAN PREMIUM LICENSE MANAGER
-   API CLIENT
-===================================== */
-
-// Configure this after deploying Cloudflare Worker.
-const BIHAN_API_BASE = "";
+const BIHAN_API_BASE = "https://bihan-license-api.bihanpegu0.workers.dev";
 
 class BihanAPI {
-
     static async request(endpoint, options = {}) {
-
-        if (!BIHAN_API_BASE) {
-            throw new Error(
-                "Backend is not configured yet."
-            );
-        }
-
-        const url =
-            BIHAN_API_BASE.replace(/\/$/, "") +
-            endpoint;
+        const url = BIHAN_API_BASE.replace(/\/$/, "") + endpoint;
 
         const response = await fetch(url, {
             ...options,
@@ -39,22 +23,16 @@ class BihanAPI {
         }
 
         if (!response.ok) {
-            throw new Error(
-                data.message || "Request failed."
-            );
+            throw new Error(data.message || "Request failed.");
         }
 
         return data;
     }
 
-    // Admin authentication
     static login(username, password) {
         return this.request("/api/admin/login", {
             method: "POST",
-            body: JSON.stringify({
-                username,
-                password
-            })
+            body: JSON.stringify({ username, password })
         });
     }
 
@@ -68,7 +46,6 @@ class BihanAPI {
         return this.request("/api/dashboard/stats");
     }
 
-    // License operations
     static generateLicense(details) {
         return this.request("/api/license/generate", {
             method: "POST",
@@ -82,18 +59,14 @@ class BihanAPI {
 
     static getLicenseDetails(id) {
         return this.request(
-            "/api/license/details?id=" +
-            encodeURIComponent(id)
+            "/api/license/details?id=" + encodeURIComponent(id)
         );
     }
 
     static updateLicense(id, details) {
         return this.request("/api/license/update", {
             method: "POST",
-            body: JSON.stringify({
-                id,
-                ...details
-            })
+            body: JSON.stringify({ id, ...details })
         });
     }
 
@@ -121,10 +94,7 @@ class BihanAPI {
     static verifyLicense(key, deviceId) {
         return this.request("/api/license/verify", {
             method: "POST",
-            body: JSON.stringify({
-                key,
-                deviceId
-            })
+            body: JSON.stringify({ key, deviceId })
         });
     }
 }
