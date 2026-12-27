@@ -11,4 +11,4 @@ ALLOWED_ORIGINS = "*"
 binding = "DB"
 database_name = "bihan-license-db"
 # Replace with the UUID returned by: npx wrangler d1 create bihan-license-db
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "3bced13e-fc6e-4faf-80a1-f45a7594f33b"
