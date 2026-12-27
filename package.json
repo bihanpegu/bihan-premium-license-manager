@@ -1,0 +1,17 @@
+{
+  "name": "bihan-premium-license-manager",
+  "version": "1.0.0",
+  "description": "BIHAN PREMIUM LICENSE MANAGER — Production Software License Key Generator, Device Activation & Management Platform powered by Cloudflare Workers and D1.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init:local": "wrangler d1 execute bihan-license-db --local --file=worker/schema.sql",
+    "db:init:remote": "wrangler d1 execute bihan-license-db --remote --file=worker/schema.sql",
+    "test": "node tests/run-tests.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

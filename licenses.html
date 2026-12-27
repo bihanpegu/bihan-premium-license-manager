@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>License Management — BIHAN PREMIUM LICENSE MANAGER</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">B</div>
+        <div class="brand-text">
+          <span class="brand-title">BIHAN PREMIUM</span>
+          <span class="brand-sub">License Manager</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Core</div>
+        <a href="dashboard.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          Dashboard
+        </a>
+        <a href="generator.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          Key Generator
+        </a>
+        <a href="licenses.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Licenses &amp; History
+        </a>
+
+        <div class="nav-section-label">System</div>
+        <a href="settings.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings &amp; API Tester
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-profile">
+          <div id="admin-avatar" class="admin-avatar">AD</div>
+          <div class="admin-meta">
+            <div id="admin-username" class="admin-name">Loading...</div>
+            <div id="admin-role" class="admin-role">SUPER_ADMIN</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm btn-block" data-logout-btn>Logout</button>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+          <h1 class="page-title">License Management</h1>
+        </div>
+        <div class="topbar-right">
+          <a href="generator.html" class="btn btn-primary btn-sm">+ Generate Keys</a>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="operational">
+            Operational Licenses <span id="tab-op-count"></span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="deleted">
+            Deleted Licenses History <span id="tab-del-count"></span>
+          </button>
+        </div>
+
+        <!-- TAB 1: Operational Licenses -->
+        <div id="tab-operational">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input type="text" id="license-search" class="search-input" placeholder="Search key, customer, product..." />
+              <select id="license-status-filter" style="width:165px;">
+                <option value="">All Statuses</option>
+                <option value="ACTIVE">Active</option>
+                <option value="UNUSED">Unused</option>
+                <option value="EXPIRED">Expired</option>
+                <option value="REVOKED">Revoked</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" id="refresh-licenses-btn" class="btn btn-secondary btn-sm">Refresh</button>
+              <button type="button" id="export-licenses-csv-btn" class="btn btn-ghost btn-sm">Export CSV</button>
+            </div>
+          </div>
+
+          <!-- Bulk Action Bar -->
+          <div id="bulk-action-bar" class="bulk-bar">
+            <strong id="bulk-selected-text" style="color:#fca5a5;">0 license(s) selected</strong>
+            <div class="toolbar-group">
+              <button type="button" id="clear-selection-btn" class="btn btn-ghost btn-sm">Clear Selection</button>
+              <button type="button" id="bulk-delete-btn" class="btn btn-danger btn-sm">Bulk Delete Selected</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:36px;">
+                    <input type="checkbox" id="select-all-checkbox" aria-label="Select All Licenses" />
+                  </th>
+                  <th>License Key</th>
+                  <th>Product</th>
+                  <th>Customer</th>
+                  <th>Created Date</th>
+                  <th>Expiration Date</th>
+                  <th>Device Limit</th>
+                  <th>Activations</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="licenses-tbody">
+                <tr><td colspan="10" class="empty-state">Loading licenses...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: Deleted Licenses Historical Audit Table -->
+        <div id="tab-deleted" style="display:none;">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input type="text" id="deleted-search" class="search-input" placeholder="Search deleted key, admin, customer..." />
+            </div>
+            <button type="button" id="refresh-deleted-btn" class="btn btn-secondary btn-sm">Refresh History</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Deleted License Key</th>
+                  <th>Product</th>
+                  <th>Customer</th>
+                  <th>Previous Status</th>
+                  <th>Deleted By</th>
+                  <th>Reason</th>
+                  <th>Deletion Date</th>
+                </tr>
+              </thead>
+              <tbody id="deleted-tbody">
+                <tr><td colspan="7" class="empty-state">Loading deleted license history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: View Details -->
+  <div id="modal-details" class="modal-overlay">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <span class="modal-title">License Details &amp; Device Activations</span>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <div id="details-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit License -->
+  <div id="modal-edit" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="modal-title">Edit License</span>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <form id="edit-license-form">
+        <div class="modal-body">
+          <input type="hidden" id="edit-id" />
+          <div class="detail-item" style="margin-bottom:14px;">
+            <div class="detail-label">License Key</div>
+            <div id="edit-key-display" class="detail-val input-mono" style="color:var(--purple-glow);"></div>
+          </div>
+          <div class="form-group">
+            <label for="edit-product">Product Name</label>
+            <input type="text" id="edit-product" maxlength="120" />
+          </div>
+          <div class="form-group">
+            <label for="edit-customer">Customer Name</label>
+            <input type="text" id="edit-customer" maxlength="120" />
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="edit-max-devices">Device Limit</label>
+              <input type="number" id="edit-max-devices" min="1" max="10000" required />
+            </div>
+            <div class="form-group">
+              <label for="edit-expires-at">Expiration Date (blank = Lifetime)</label>
+              <input type="date" id="edit-expires-at" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="edit-description">Description</label>
+            <textarea id="edit-description" maxlength="500"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Extend Expiration -->
+  <div id="modal-extend" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="modal-title">Extend License Expiration</span>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <form id="extend-license-form">
+        <div class="modal-body">
+          <input type="hidden" id="extend-id" />
+          <div class="detail-item" style="margin-bottom:12px;">
+            <div class="detail-label">License Key</div>
+            <div id="extend-key-display" class="detail-val input-mono" style="color:var(--purple-glow);"></div>
+          </div>
+          <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:14px;">
+            Current Expiration: <strong id="extend-current-exp"></strong>
+          </div>
+          <div class="form-group">
+            <label for="extend-days">Add Days</label>
+            <input type="number" id="extend-days" value="30" min="1" max="36500" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Extend License</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirm Delete / Bulk Delete -->
+  <div id="modal-delete" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span id="delete-modal-title" class="modal-title" style="color:#fca5a5;">Confirm Permanent Deletion</span>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="delete-modal-desc" style="font-size:13px; color:var(--text-secondary);"></p>
+        <div id="delete-keys-preview" class="delete-key-list"></div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="delete-reason-input">Audit Reason (Optional)</label>
+          <input type="text" id="delete-reason-input" placeholder="e.g., Refunded order, test key cleanup..." maxlength="255" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal>Cancel</button>
+        <button type="button" id="confirm-delete-btn" class="btn btn-danger btn-sm">Permanently Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/licenses.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+name = "bihan-premium-license-manager"
+main = "worker/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Comma-separated list of allowed frontend origins (or "*" for open testing)
+# Example: "https://your-user.github.io,https://bihan-license.pages.dev"
+ALLOWED_ORIGINS = "*"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bihan-license-db"
+# Replace with the UUID returned by: npx wrangler d1 create bihan-license-db
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

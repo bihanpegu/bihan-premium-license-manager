@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — BIHAN PREMIUM LICENSE MANAGER</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">B</div>
+        <div class="brand-text">
+          <span class="brand-title">BIHAN PREMIUM</span>
+          <span class="brand-sub">License Manager</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Core</div>
+        <a href="dashboard.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          Dashboard
+        </a>
+        <a href="generator.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          Key Generator
+        </a>
+        <a href="licenses.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Licenses &amp; History
+        </a>
+
+        <div class="nav-section-label">System</div>
+        <a href="settings.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings &amp; API Tester
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-profile">
+          <div id="admin-avatar" class="admin-avatar">AD</div>
+          <div class="admin-meta">
+            <div id="admin-username" class="admin-name">Loading...</div>
+            <div id="admin-role" class="admin-role">SUPER_ADMIN</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm btn-block" data-logout-btn>Logout</button>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+          <h1 class="page-title">Dashboard Overview</h1>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="refresh-dashboard-btn" class="btn btn-secondary btn-sm">Refresh Stats</button>
+          <a href="generator.html" class="btn btn-primary btn-sm">+ Generate Keys</a>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <!-- Quick Search & Status Filter -->
+        <div class="panel">
+          <div class="panel-body" style="padding: 14px 18px;">
+            <form id="quick-search-form" class="toolbar" style="margin-bottom:0;">
+              <div class="toolbar-group" style="flex:1;">
+                <input type="text" id="quick-search-input" class="search-input" placeholder="Search license key, customer, or product..." style="flex:1; max-width:440px;" />
+                <select id="quick-status-filter" style="width:170px;">
+                  <option value="">All Statuses</option>
+                  <option value="ACTIVE">Active</option>
+                  <option value="UNUSED">Unused</option>
+                  <option value="EXPIRED">Expired</option>
+                  <option value="REVOKED">Revoked</option>
+                </select>
+                <button type="submit" class="btn btn-primary btn-sm">Search Licenses</button>
+              </div>
+              <a href="licenses.html" class="btn btn-ghost btn-sm">Open Full Manager &rarr;</a>
+            </form>
+          </div>
+        </div>
+
+        <!-- 7 Required KPI Metric Cards -->
+        <section class="kpi-grid">
+          <div class="kpi-card" style="--accent-color:#8b5cf6;">
+            <div class="kpi-label">Total License Keys</div>
+            <div id="stat-total" class="kpi-value">0</div>
+            <div class="kpi-sub">Operational database</div>
+          </div>
+          <div class="kpi-card" style="--accent-color:#22c55e;">
+            <div class="kpi-label">Active Licenses</div>
+            <div id="stat-active" class="kpi-value">0</div>
+            <div class="kpi-sub">Activated &amp; valid</div>
+          </div>
+          <div class="kpi-card" style="--accent-color:#38bdf8;">
+            <div class="kpi-label">Unused Licenses</div>
+            <div id="stat-unused" class="kpi-value">0</div>
+            <div class="kpi-sub">Ready for activation</div>
+          </div>
+          <div class="kpi-card" style="--accent-color:#f59e0b;">
+            <div class="kpi-label">Expired Licenses</div>
+            <div id="stat-expired" class="kpi-value">0</div>
+            <div class="kpi-sub">Past validity date</div>
+          </div>
+          <div class="kpi-card" style="--accent-color:#ef4444;">
+            <div class="kpi-label">Revoked Licenses</div>
+            <div id="stat-revoked" class="kpi-value">0</div>
+            <div class="kpi-sub">Disabled by admin</div>
+          </div>
+          <div class="kpi-card" style="--accent-color:#a855f7;">
+            <div class="kpi-label">Deleted Licenses</div>
+            <div id="stat-deleted" class="kpi-value">0</div>
+            <div class="kpi-sub">Historical audit count</div>
+          </div>
+          <div class="kpi-card" style="--accent-color:#c084fc;">
+            <div class="kpi-label">Device Activations</div>
+            <div id="stat-activations" class="kpi-value">0</div>
+            <div class="kpi-sub">Active registered devices</div>
+          </div>
+        </section>
+
+        <div class="grid-2">
+          <!-- License Status Distribution -->
+          <section class="panel">
+            <div class="panel-header">
+              <span class="panel-title">License Status Statistics</span>
+            </div>
+            <div class="panel-body" id="status-distribution">
+              <div class="empty-state">Loading statistics...</div>
+            </div>
+          </section>
+
+          <!-- Recent Device Activations -->
+          <section class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Recent Device Activations</span>
+              <a href="settings.html" class="btn btn-ghost btn-xs">Test API</a>
+            </div>
+            <div class="panel-body">
+              <div id="recent-activations-list" class="activity-list">
+                <div class="empty-state">Loading activations...</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Recent Admin Activity -->
+        <section class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Recent Administrative Activity</span>
+            <a href="settings.html" class="btn btn-ghost btn-xs">Full Audit Log</a>
+          </div>
+          <div class="panel-body">
+            <div id="recent-activity-list" class="activity-list">
+              <div class="empty-state">Loading activity...</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

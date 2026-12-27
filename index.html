@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIHAN PREMIUM LICENSE MANAGER</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-card" style="max-width: 520px;">
+    <div class="auth-header">
+      <div class="brand-mark">B</div>
+      <h1>BIHAN PREMIUM LICENSE MANAGER</h1>
+      <p>Enterprise Software Licensing, Device Activation &amp; Verification Platform</p>
+    </div>
+
+    <div id="portal-alert" class="alert" style="display:none;"></div>
+
+    <div class="panel" style="margin-bottom: 16px;">
+      <div class="panel-header">
+        <span class="panel-title">Quick License Verification</span>
+      </div>
+      <div class="panel-body">
+        <form id="public-verify-form">
+          <div class="form-group">
+            <label for="verify-key">License Key</label>
+            <input type="text" id="verify-key" class="input-mono" placeholder="BIHAN-XXXX-XXXX-XXXX-XXXX" required />
+          </div>
+          <div class="form-group">
+            <label for="verify-device">Device Identifier (Optional)</label>
+            <input type="text" id="verify-device" class="input-mono" placeholder="DEV-WIN11-001" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Verify License Status</button>
+        </form>
+        <pre id="verify-result" class="code-block" style="display:none; margin-top: 12px;"></pre>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:10px;">
+      <a href="login.html" class="btn btn-secondary btn-block">Administrator Login</a>
+      <a href="dashboard.html" class="btn btn-ghost btn-block">Open Dashboard</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { API, getSessionToken } from './js/api.js';
+
+    // If an admin session already exists, offer quick jump or auto-check
+    const form = document.getElementById('public-verify-form');
+    const resultEl = document.getElementById('verify-result');
+    const alertEl = document.getElementById('portal-alert');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alertEl.style.display = 'none';
+      resultEl.style.display = 'block';
+      resultEl.textContent = 'Verifying...';
+      try {
+        const res = await API.verifyLicense({
+          license_key: document.getElementById('verify-key').value.trim(),
+          device_id: document.getElementById('verify-device').value.trim() || undefined,
+        });
+        resultEl.textContent = JSON.stringify(res, null, 2);
+      } catch (err) {
+        resultEl.textContent = JSON.stringify(err.data || { success: false, error: err.message }, null, 2);
+      }
+    });
+
+    if (getSessionToken()) {
+      alertEl.className = 'alert alert-info';
+      alertEl.textContent = 'Active administrator session detected. Click "Open Dashboard" to continue.';
+      alertEl.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
