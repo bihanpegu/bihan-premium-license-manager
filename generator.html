@@ -4,21 +4,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Generate License - BIHAN PREMIUM</title>
+<title>License Generator - BIHAN PREMIUM</title>
 <link rel="stylesheet" href="css/style.css">
+
 <style>
 .generator-box {
   max-width: 750px;
 }
+
 .field {
   margin-bottom: 20px;
 }
+
 .field label {
   display: block;
   margin-bottom: 9px;
   font-size: 14px;
 }
-.field input, .field select {
+
+.field input,
+.field select {
   width: 100%;
   padding: 13px;
   background: #191528;
@@ -26,6 +31,7 @@
   color: white;
   border-radius: 7px;
 }
+
 .result {
   margin-top: 22px;
   padding: 18px;
@@ -33,6 +39,7 @@
   border: 1px solid #9565ff;
   border-radius: 9px;
 }
+
 .result code {
   display: block;
   overflow-wrap: anywhere;
@@ -41,6 +48,7 @@
 }
 </style>
 </head>
+
 <body>
 
 <aside class="sidebar">
@@ -57,7 +65,7 @@
 <header class="header">
   <div>
     <h1>License Generator</h1>
-    <p class="muted">Create and configure software licenses.</p>
+    <p class="muted">Generate and configure software licenses.</p>
   </div>
 </header>
 
@@ -107,18 +115,20 @@
   </button>
 
   <p class="muted">
-    License generation will be enabled after connecting
-    the secure backend in the next development stages.
+    Backend connection is pending.
   </p>
 
   <div class="result">
     <strong>Generation Status</strong>
-    <code>Backend connection pending...</code>
+    <code>Waiting for backend configuration...</code>
   </div>
 
 </div>
 
 </main>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+
 </body>
 </html>
-
